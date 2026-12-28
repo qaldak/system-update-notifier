@@ -17,6 +17,26 @@ On Debian-based Linux checking updates by Apt package manager.<br>
 
 ## Getting started
 
+### Debian stable release notifications
+
+On Debian, install the local release lookup tool once:
+
+```sh
+sudo apt install distro-info
+```
+
+Keep `distro-info-data` up to date. The notifier compares
+`debian-distro-info --stable --release` with `VERSION_ID` in `/etc/os-release`.
+A newer stable major release triggers a notification even if APT reports no
+package updates. Equal or older releases do not trigger a release notification.
+If the tool is missing, the regular package check still runs. DietPi uses
+its own update check.
+
+The release check uses `ID=debian` and a positive integer `VERSION_ID`.
+Derivatives reporting these values, such as Proxmox VE or some Raspberry Pi OS
+installations, may receive a Debian stable notification before their own upgrade
+path is available. Check the distribution's upgrade instructions before upgrading.
+
 ### Download binary
 
 Sysup-notifier binaries are available for **amd64, armv7 or arm64**. Ready to download from release. <br>
@@ -85,6 +105,11 @@ In case you don't want create a logfile, you can set the option `--log none`. Th
 <br>
 
 ### Requirements
+
+#### **Debian release notifications**
+
+Install `distro-info` for the `debian-distro-info` command and keep
+`distro-info-data` current. APT package notifications work without this tool.
 
 #### **Go installation**
 

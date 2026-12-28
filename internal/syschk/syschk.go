@@ -67,6 +67,10 @@ func SearchForUpdates() (updatesAvbl bool, newVersion string, cntAptPacks string
 		logger.Debug("DietPi updates available: %v", updatesAvbl, newVersion, cntAptPacks)
 	default:
 		updatesAvbl, cntAptPacks = SearchForUpdatesWithApt()
+		if d == Debian {
+			newVersion = debianReleaseUpdate(getDistroFiles(All, OSRelease)[0].file)
+			updatesAvbl = updatesAvbl || newVersion != ""
+		}
 	}
 
 	return

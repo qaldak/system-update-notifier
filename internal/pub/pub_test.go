@@ -24,7 +24,7 @@ func Test_generateMsg(t *testing.T) {
 		{
 			name: "New version and Apt packages available",
 			args: args{
-				newVersion: "vFoo.bar",
+				newVersion:  "vFoo.bar",
 				cntAptPacks: "4",
 			},
 			want: "System updates available. New version: vFoo.bar, APT package updates: 4",
@@ -32,15 +32,15 @@ func Test_generateMsg(t *testing.T) {
 		{
 			name: "New version available",
 			args: args{
-				newVersion: "vFoo.bar",
+				newVersion:  "vFoo.bar",
 				cntAptPacks: "",
 			},
-			want: "System updates available. New version: vFoo.bar,",
+			want: "System updates available. New version: vFoo.bar",
 		},
 		{
 			name: "Apt packages available",
 			args: args{
-				newVersion: "",
+				newVersion:  "",
 				cntAptPacks: "4",
 			},
 			want: "System updates available. APT package updates: 4",
@@ -48,7 +48,7 @@ func Test_generateMsg(t *testing.T) {
 		{
 			name: "No update infos available",
 			args: args{
-				newVersion: "",
+				newVersion:  "",
 				cntAptPacks: "",
 			},
 			want: "System updates available.",
@@ -56,9 +56,8 @@ func Test_generateMsg(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got := generateMsg(tt.args.newVersion, tt.args.cntAptPacks); 
-			f := strings.Contains(got, tt.want)
-			if !f {
+			got := generateMsg(tt.args.newVersion, tt.args.cntAptPacks)
+			if !strings.HasSuffix(got, tt.want) {
 				t.Errorf("generateMsg() = %v, want %v", got, tt.want)
 			}
 		})

@@ -37,12 +37,15 @@ func generateMsg(newVersion string, cntAptPacks string) (msg string) {
 	a := ""
 
 	if newVersion != "" {
-		v = (" New version: " + newVersion + ",")
+		v = " New version: " + newVersion
 		logger.Debug(v)
 	}
 
 	if cntAptPacks != "" {
-		a = (" APT package updates: " + cntAptPacks)
+		if newVersion != "" {
+			v += ","
+		}
+		a = " APT package updates: " + cntAptPacks
 		logger.Debug(a)
 	}
 
